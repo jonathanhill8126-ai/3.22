@@ -14,14 +14,21 @@ while user_input != "quit":
         all_post_archive.append(new_post)
 
     elif user_input == "remove":
-        message_to_remove = input("Enter the message of the post to remove: ")
-        for post in all_post_archive: 
-            if post.message == message_to_remove:
-             all_post_archive.remove(post)
+        print("Your posts:")
+
+        index = 0
+        for post in all_post_archive:
+            print(index, post)
+            index = index + 1
+
+        choice = int(input("Enter the index of the post to remove: "))
+
+        if choice >= 0 and choice < len(all_post_archive):
+            del all_post_archive[choice]
             print("Post removed.")
-            break
-            
-            
+        else:
+            print("Invalid index.")
+
     elif user_input == "change user":
         username = input("Enter new username: ")
 
@@ -30,6 +37,5 @@ while user_input != "quit":
             print(post)
 
     user_input = input("Enter decision (new, remove, change user, print, quit): ")
-
 
 print("Program ended.")
